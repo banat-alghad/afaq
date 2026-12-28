@@ -72,7 +72,7 @@
   function tracks(list, h) {
     return Object.keys(D.providers).map(function (g) {
       var items = list.filter(function (x) { return x.group === g; }), pr = D.providers[g]; if (!items.length) return "";
-      return '<section class="provider"><div class="plat">' + (pr.logo ? '<img src="' + pr.logo + '" width="560" height="182" alt="شعار ' + esc(pr.name) + '">' : "") + "<" + h + ">" + esc(pr.platform) + "</" + h + '><p class="org">' + esc(pr.name) + "</p><p>" + esc(pr.note) + "</p>" + link(pr.url, "زيارة المنصة", "go") + '</div><div class="cards n' + Math.min(items.length, 3) + '">' + items.map(course).join("") + "</div></section>";
+      return '<section class="provider"><div class="plat">' + (pr.logo ? '<img src="' + pr.logo + '" alt="شعار ' + esc(pr.name) + '">' : "") + "<" + h + ">" + esc(pr.platform) + "</" + h + '><p class="org">' + esc(pr.name) + "</p><p>" + esc(pr.note) + "</p>" + link(pr.url, "زيارة المنصة", "go") + '</div><div class="cards n' + Math.min(items.length, 3) + '">' + items.map(course).join("") + "</div></section>";
     }).join("");
   }
   /* دليل الاستخدام */

@@ -6,7 +6,7 @@ AFAQ.providers = {
     note: "برامج مهنية تخصصية لشاغلي الوظائف التعليمية." },
   niepdValues: { name: "المعهد الوطني للتطوير المهني التعليمي", platform: "بوابة برامج المعهد", logo: "assets/img/niepd-logo.webp", url: "https://niepd.futurex.sa/p/general_pedagogical_track/",
     note: "برامج القيم والهوية والمسؤولية المهنية ضمن المسار التربوي العام." },
-  abaad: { name: "وزارة التعليم", platform: "منصة أبعاد", url: "https://moe.futurex.sa/",
+  abaad: { name: "وزارة التعليم", platform: "منصة أبعاد", logo: "assets/img/moe-logo.webp", url: "https://moe.futurex.sa/",
     note: "برامج السلامة والالتزام المؤسسي لمنسوبي التعليم." }
 };
 AFAQ.external = [
