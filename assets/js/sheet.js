@@ -90,7 +90,7 @@
     (function walk(e) {
       if (e.tagName.toLowerCase() === "svg") return svg(e);
       var cs = getComputedStyle(e), r = e.getBoundingClientRect(), rad = parseFloat(cs.borderTopLeftRadius) || 0, W = ["Top", "Right", "Bottom", "Left"].map(function (s) { return cs["border" + s + "Style"] === "none" ? 0 : parseFloat(cs["border" + s + "Width"]); });
-      if (!/^rgba\(.*, 0\)$|^transparent$/.test(cs.backgroundColor)) { x.fillStyle = cs.backgroundColor; box(r, rad); x.fill(); }
+      if (!/^rgba\(.*, 0\)$|^transparent$/.test(cs.backgroundColor)) { x.fillStyle = cs.backgroundColor; if (cs.boxShadow !== "none") { x.shadowColor = "rgba(0,0,0,.32)"; x.shadowBlur = 5 * Z; x.shadowOffsetY = 2.2 * Z; } box(r, rad); x.fill(); x.shadowColor = "transparent"; }
       var a = r.left - o.left, b = r.top - o.top, c = a + r.width, d = b + r.height;
       if (rad && W[0] && W[0] === W[2]) { x.strokeStyle = cs.borderTopColor; x.lineWidth = W[0]; x.setLineDash(cs.borderTopStyle === "dashed" ? [W[0] * 3, W[0] * 3] : []); box({ left: r.left + W[0] / 2, top: r.top + W[0] / 2, width: r.width - W[0], height: r.height - W[0] }, rad); x.stroke(); x.setLineDash([]); }
       else { side(W[0], cs.borderTopStyle, cs.borderTopColor, a, b, c, b); side(W[1], cs.borderRightStyle, cs.borderRightColor, c, b, c, d); side(W[2], cs.borderBottomStyle, cs.borderBottomColor, a, d, c, d); side(W[3], cs.borderLeftStyle, cs.borderLeftColor, a, b, a, d); }

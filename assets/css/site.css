@@ -352,25 +352,23 @@ body[data-page=home] .site-foot{margin-top:0}
 :root{--doc:"Sakkal Majalla","SakkalMajalla","Afaq Naskh",serif}
 #a4host{position:absolute;top:0;left:0;height:0;overflow:hidden;visibility:hidden}
 .a4{position:relative;width:210mm;height:297mm;background:#fff;overflow:hidden}.a4>img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
-.a4-body{position:absolute;top:54mm;left:18mm;right:18mm;height:215mm;font-size:15pt}.a4-no{position:absolute;top:272mm;left:0;right:0;text-align:center;font:400 11pt/1.4 var(--doc);color:#62555B}
-/* المخرج نفسه، على الشاشة وفي الصفحة: عنوان، ثم بيانات، ثم جدول، ثم ملاحظات. لكل مستوى حجمه */
-.doc{--rule:#CFA9B7;--hair:#EBDCE2;--tint:#F8EDF1;--on-doc:#2F2A30;color:var(--on-doc);line-height:1.5}#tOut.doc{font-size:1.1875rem}
+.a4-body{position:absolute;top:49mm;left:10mm;right:10mm;height:220mm;font-size:15pt}.a4-no{position:absolute;top:272mm;left:0;right:0;text-align:center;font:400 11pt/1.4 var(--doc);color:#62555B}
+#tOut .ticket table{min-width:0}#tOut h4,#tOut h5{color:#000}#tOut tfoot th{background:var(--label)}
+/* المخرج نفسه، على الشاشة وفي الصفحة، على نسق نماذج المدرسة: عنوان في مربع، ثم جداول بحدود سوداء وخانات عناوين ملونة */
+.doc{--line:#000;--label:#F5EAF3;--head:#F8DCF1;--band:#F2F2F2;color:#000;line-height:1.45}#tOut.doc{position:relative;font-size:1.1875rem}
 .doc,.doc *{font-family:var(--doc)}.doc *{letter-spacing:0;box-sizing:border-box;color:inherit}
-.doc h4{font-size:1.6em;line-height:1.4;font-weight:700;text-align:center;margin:0 0 .5em;color:inherit}
-.doc h5{font-size:1.13em;line-height:1.5;font-weight:700;margin:1.15em 0 .3em}.doc p+p{margin-top:.35em}
-.doc ul{list-style:disc;padding-inline-start:1.3em}.doc ol{list-style:decimal;padding-inline-start:1.6em}.doc li{padding-block:.08em}
-.doc table{width:100%;border-collapse:collapse;font-size:.96em;line-height:1.45;margin:1em 0 0;border:1.5px solid var(--rule)}
-.doc th,.doc td{border:0;border-bottom:1px solid var(--hair);border-inline-start:1px solid var(--hair);padding:.42em .7em;text-align:start;vertical-align:middle;background:none}
-.doc tr>:first-child{border-inline-start:0}.doc thead th{background:var(--tint);font-size:1.05em;font-weight:700;text-align:center;padding-block:.5em;border-bottom:1.5px solid var(--rule)}
-.doc tbody th{font-weight:700}.doc tfoot th,.doc tfoot td{background:var(--tint);font-weight:700;border-top:1.5px solid var(--rule);border-bottom:0}.doc .n{text-align:center;white-space:nowrap}
-.doc .info{margin-top:.2em;font-size:1em}.doc .info th{width:17%;background:var(--tint)}.doc .info tr:last-child>*{border-bottom:0}
-.doc .lv3 td{font-size:.95em}.doc .lv3 td,.doc .cols td{vertical-align:top}
-.doc .big-obj{font-size:1.3em;font-weight:700;line-height:1.65;text-align:center;background:none;border:0;border-radius:0;padding:.55em .6em .35em;margin:0}
-.doc .sample{display:block;background:none;color:#62555B;border:0;border-radius:0;padding:0;margin:0 0 .1em;text-align:center;font-size:.82em}.doc .muted{color:#62555B;font-size:.9em}
-.doc .fill{min-height:1.9em;border-bottom:1px solid #A9979F}
-.doc .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:.4em 0 .8em;border:1.5px solid var(--rule)}.doc .stats div{background:none;border-radius:0;padding:.45em .4em .5em;text-align:center;font-size:.95em;border-inline-start:1px solid var(--hair)}.doc .stats div:first-child{border-inline-start:0}.doc .stats b{display:block;font-size:1.65em;line-height:1.35;color:inherit}
-.doc .chart{max-width:125mm;margin:.4em auto 0}
-.doc .tickets,.doc .matrix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.doc .ticket{border:1.5px dashed var(--rule);border-radius:0;padding:.7em .9em}.doc .ticket .fill{min-height:2.3em}
-.doc .matrix{gap:0;border:1.5px solid var(--rule)}.doc .matrix section{border:0;border-radius:0;background:none!important;padding:0 0 .7em;border-bottom:1px solid var(--hair)}.doc .matrix section:nth-child(even){border-inline-start:1px solid var(--hair)}.doc .matrix section:nth-child(n+3){border-bottom:0}.doc .matrix h5{background:var(--tint);margin:0 0 .4em!important;padding:.35em .8em;border-bottom:1px solid var(--hair);font-size:1.05em}.doc .matrix p,.doc .matrix ul{margin-inline:.8em}
-@media (max-width:620px){#tOut .tickets,#tOut .matrix{grid-template-columns:minmax(0,1fr)}#tOut .stats{grid-template-columns:repeat(2,minmax(0,1fr))}#tOut .matrix section:nth-child(n){border-inline-start:0}#tOut .info{min-width:0}#tOut .info th{width:26%}}
+.doc h4{display:table;min-width:52mm;max-width:88%;margin:.15em auto .8em;padding:.32em 1.5em .42em;border-radius:9px;background:var(--label);box-shadow:0 2px 5px rgba(0,0,0,.32);font-size:1.38em;line-height:1.4;font-weight:700;text-align:center}
+.doc h5{font-size:1.1em;line-height:1.5;font-weight:700;margin:1em 0 .3em}.doc p+p,.doc ul+p{margin-top:.3em}
+.doc ul{list-style:disc;padding-inline-start:1.3em}.doc ol{list-style:decimal;padding-inline-start:1.6em}.doc li{padding-block:.06em}
+.doc table{width:100%;border-collapse:collapse;font-size:1em;line-height:1.45;margin:0 0 .95em;border:2px solid var(--line)}
+.doc th,.doc td{border:1px solid var(--line);padding:.38em .65em;text-align:start;vertical-align:middle;background:none}
+.doc th{background:var(--label);font-weight:700;text-align:center}.doc thead th{background:var(--head);font-size:1em}.doc thead th.band{background:var(--band);font-size:1.06em;padding-block:.25em;border-bottom:2px solid var(--line)}
+.doc .n{text-align:center;white-space:nowrap}.doc .info th{width:19%}.doc .lv3 td{font-size:.93em}.doc .cols td{vertical-align:top}
+.doc td.big-obj{font-size:1.18em;font-weight:700;line-height:1.6;background:none;border-radius:0;padding:.5em .6em;margin:0;text-align:start}
+.doc .marks td{text-align:center;font-size:1.5em;font-weight:700;line-height:1.35}
+.doc .sample{position:absolute;top:0;left:0;background:none;border:0;padding:0;margin:0;font-size:.78em;color:#55474F}.doc .muted{color:#55474F;font-size:.88em}.doc .c{text-align:center}
+.doc .room{min-height:4.6em}.doc .fill{min-height:1.9em;border-bottom:1px solid var(--line)}.doc .chart{max-width:118mm;margin:.3em auto}
+.doc .tickets,.doc .matrix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.doc .tickets{gap:16px 14px}.doc .ticket{border:0;border-radius:0;padding:0}.doc .ticket table{margin:0;height:100%}.doc .ticket tbody th{width:24%}.doc .ticket .room{min-height:2.7em}
+.doc .matrix{gap:0;border:2px solid var(--line);margin-bottom:.95em}.doc .matrix section{border:0;border-radius:0;background:none!important;padding:0 0 .6em;border-bottom:1px solid var(--line)}.doc .matrix section:nth-child(even){border-inline-start:1px solid var(--line)}.doc .matrix section:nth-child(n+3){border-bottom:0}.doc .matrix h5{background:var(--head);margin:0 0 .35em!important;padding:.3em .6em;border-bottom:1px solid var(--line);font-size:1em;text-align:center}.doc .matrix p,.doc .matrix ul{margin-inline:.65em}
+@media (max-width:620px){#tOut .sample{position:static;text-align:center;margin-bottom:.4em}#tOut .tickets,#tOut .matrix{grid-template-columns:minmax(0,1fr)}#tOut .matrix section:nth-child(n){border-inline-start:0}#tOut .matrix section:nth-child(3){border-bottom:1px solid var(--line)}#tOut table:not(.lv3):not(.cols){min-width:0}#tOut.doc{font-size:1.0625rem}#tOut h4{max-width:100%}#tOut .marks td{font-size:1.2em}#tOut .info th{width:26%}#tOut th,#tOut td{padding-inline:.4em}}
 @media print{body.print-a4{background:#fff}body.print-a4>*:not(#a4host){display:none!important}body.print-a4 #a4host{position:static;height:auto;overflow:visible;visibility:visible}body.print-a4 .a4{height:296.5mm;break-after:page;break-inside:avoid}body.print-a4 .a4:last-child{break-after:auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
