@@ -29,7 +29,7 @@
   each($("lv").children, function (b, i) { b.addEventListener("click", function () { goal(i); }); }); goal(3);
 
   /* أقسام المنصة */
-  $("doors").innerHTML = [["#tracks", "p4", "مسارات التطوير المهني"], ["#growth", "growth", "النمو المهني"], ["#t6", "tools", "الأدوات المهنية"], ["#t5", "x2", "استوديو الذكاء الاصطناعي"], ["#t7", "videos", "المكتبة المرئية"], ["#t8", "library", "المكتبة المهنية"]].map(function (d) { return '<li><a href="' + d[0] + '">' + AfaqArt.scene(d[1]) + "<span>" + d[2] + "</span></a></li>"; }).join("");
+  $("doors").innerHTML = [["#tracks", "p4", "مسارات التطوير المهني", "برامج رسمية من منصتي نمو وأبعاد وبوابة المعهد الوطني"], ["#growth", "growth", "النمو المهني", "الدورات التدريبية التي تقدمها المدرسة"], ["#t6", "tools", "الأدوات المهنية", "أهداف وخطط وسلالم تقدير جاهزة"], ["#t5", "x2", "استوديو الذكاء الاصطناعي", "أوامر جاهزة لمادتك وصفك"], ["#t7", "videos", "المكتبة المرئية", "شروح قصيرة بحسب وقتك"], ["#t8", "library", "المكتبة المهنية", "أدلة ولوائح من مصادرها الرسمية"]].map(function (d) { return '<li><a href="' + d[0] + '">' + AfaqArt.scene(d[1]) + "<span><b>" + d[2] + "</b><small>" + d[3] + "</small></span></a></li>"; }).join("");
 
   /* مسارات التطوير المهني */
   var X = D.external, hrs = X.reduce(function (a, x) { return a + x.hours; }, 0);
@@ -38,13 +38,13 @@
 
   /* النمو المهني: برامج المدرسة */
   var PG = D.programs, done = PG.filter(function (p) { return p.status === "done"; }).length;
-  $("homeCount").textContent = U.countText(done, "برنامج واحد نُفذ", "برنامجان نُفذا", "برامج نُفذت", "برنامجًا نُفذ") + " عن بعد، و" + (PG.length - done ? U.countText(PG.length - done, "برنامج قادم", "برنامجان قادمان", "برامج قادمة", "برنامجًا قادمًا") : "اكتملت الخطة") + ". اضغطي أي نافذة لتظهر بياناتها على الشاشة.";
+  $("homeCount").textContent = U.countText(done, "دورة واحدة نُفذت", "دورتان نُفذتا", "دورات نُفذت", "دورة نُفذت") + " عن بعد، و" + (PG.length - done ? U.countText(PG.length - done, "دورة قادمة", "دورتان قادمتان", "دورات قادمة", "دورة قادمة") : "اكتملت الخطة") + ". اضغطي أي نافذة لتظهر بياناتها على الشاشة.";
   function wins(st) { return PG.map(function (p, i) { return p.status !== st ? "" : '<button type="button" data-i="' + i + '" class="' + st + '"><span class="wb" aria-hidden="true"><i></i><i></i><i></i></span>' + AfaqArt.scene(p.id) + "<b>" + esc(p.title) + "</b></button>"; }).join(""); }
   ["Done", "Soon"].forEach(function (k) { var w = $("w" + k); w.innerHTML = wins(k.toLowerCase()); w.parentNode.hidden = !w.firstChild; });
   var WB = $("rt").querySelectorAll("button");
   function prog(i, go) {
-    each(WB, function (b) { b.setAttribute("aria-pressed", +b.dataset.i === i); }); var p = PG[i], t = p.tool && D.toolList.filter(function (t) { return t.id === p.tool; })[0], soon = p.status === "soon"; $("mon").className = "mon " + p.status; $("addr").textContent = "برامج المدرسة / " + p.skill;
-    $("pc").innerHTML = '<div class="m-art">' + AfaqArt.scene(p.id) + '</div><div class="m-txt"><p class="cat">' + (soon ? "برنامج قادم" : "نُفّذ عن بعد") + "</p><h3>" + esc(p.title) + "</h3>" + (p.sub ? "<p><b>" + esc(p.sub) + "</b></p>" : "") + "<p>" + esc(p.brief) + "</p></div><dl><div><dt>هدف البرنامج</dt><dd>" + esc(p.goal) + "</dd></div>" + (p.tool ? "<div><dt>طبّقي بأداة</dt><dd>" + (t ? U.link("tools.html#" + t.id, t.title) : U.link("studio.html", "استوديو الذكاء الاصطناعي")) + "</dd></div>" : "") + (p.resource ? "<div><dt>مورد مساند</dt><dd>" + U.link(p.resource.url, p.resource.title) + "</dd></div>" : "") + "</dl>";
+    each(WB, function (b) { b.setAttribute("aria-pressed", +b.dataset.i === i); }); var p = PG[i], t = p.tool && D.toolList.filter(function (t) { return t.id === p.tool; })[0], soon = p.status === "soon"; $("mon").className = "mon " + p.status; $("addr").textContent = "الدورات التدريبية / " + p.skill;
+    $("pc").innerHTML = '<div class="m-art">' + AfaqArt.scene(p.id) + '</div><div class="m-txt"><p class="cat">' + (soon ? "برنامج قادم" : "نُفّذ عن بعد") + "</p><h3>" + esc(p.title) + "</h3>" + (p.sub ? "<p><b>" + esc(p.sub) + "</b></p>" : "") + "<p>" + esc(p.brief) + "</p></div><dl><div><dt>هدف الدورة</dt><dd>" + esc(p.goal) + "</dd></div>" + (p.tool ? "<div><dt>طبّقي بأداة</dt><dd>" + (t ? U.link("tools.html#" + t.id, t.title) : U.link("studio.html", "استوديو الذكاء الاصطناعي")) + "</dd></div>" : "") + (p.resource ? "<div><dt>مورد مساند</dt><dd>" + U.link(p.resource.url, p.resource.title) + "</dd></div>" : "") + "</dl>";
     if (go) { var r = $("mon").getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * .6) $("mon").scrollIntoView(); }
   }
   each(WB, function (b) { b.addEventListener("click", function () { prog(+b.dataset.i, true); }); }); prog(0);

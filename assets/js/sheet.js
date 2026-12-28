@@ -23,7 +23,7 @@
         while (c !== body) { var up = c.parentElement; if (bare(c)) c.remove(); c = up; }
         while ((last = body.lastElementChild) && /^H[1-6]$/.test(last.tagName) && body.children.length > 1) { carry.unshift(last); last.remove(); }
       }
-      var p = el("section", "a4"), im = el("img"); im.src = HEAD; im.alt = ""; p.appendChild(im); body = el("div", "a4-body"); p.appendChild(body); host.appendChild(p);
+      var p = el("section", "a4"), im = el("img"); im.src = HEAD; im.alt = ""; p.appendChild(im); body = el("div", "a4-body doc"); p.appendChild(body); host.appendChild(p);
       carry.forEach(function (x) { body.appendChild(x); }); cur = body;
       open.forEach(function (w) { var n = shell(w); cur.appendChild(n); cur = n; });
     }

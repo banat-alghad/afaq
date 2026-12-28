@@ -87,7 +87,11 @@
   }
   /* مسار التنقل في رؤوس الصفحات الداخلية */
   $$(".page-head > .wrap").forEach(function (w) { var h = $("h1", w); w.insertAdjacentHTML("afterbegin", '<nav class="crumb" aria-label="موقعك في المنصة"><a href="index.html">الرئيسية</a><span aria-current="page">' + esc(h.textContent) + "</span></nav>"); });
-  window.AfaqUI = { tracks: tracks, guide: guide, subjectOptions: subjectOptions, hoursText: hoursText, countText: countText, options: options, art: art, mini: mini, card: card, $: $, $$: $$, esc: esc, link: link, toast: toast, copy: copy, print: printEl };
+  /* زر واضح في أعلى الصفحة ينقل إلى دليلها في الأسفل */
+  var toGuide = '<button type="button" class="to-guide"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v13M4.500 10.500 10 16l5.500-5.500"/></svg><span><b>دليل الاستخدام</b> في أسفل الصفحة: الخطوات ومتى يفيدك</span></button>';
+  if ($("[data-guide]")) $$(".page-head > .wrap").forEach(function (w) { w.insertAdjacentHTML("beforeend", toGuide); });
+  document.addEventListener("click", function (e) { if (!e.target.closest(".to-guide")) return; var h = $$(".guide h2").filter(function (x) { return x.offsetParent; })[0]; if (!h) return; h.tabIndex = -1; h.focus({ preventScroll: true }); h.closest(".guide").scrollIntoView(); });
+  window.AfaqUI = { toGuide: toGuide, tracks: tracks, guide: guide, subjectOptions: subjectOptions, hoursText: hoursText, countText: countText, options: options, art: art, mini: mini, card: card, $: $, $$: $$, esc: esc, link: link, toast: toast, copy: copy, print: printEl };
 
   $$("[data-scene]").forEach(function (e) { e.innerHTML = AfaqArt.scene(e.dataset.scene); });
   $$("[data-guide]").forEach(function (e) { e.innerHTML = guide(e.dataset.guide); });

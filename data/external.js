@@ -11,7 +11,7 @@ AFAQ.providers = {
 };
 AFAQ.external = [
   { id: "x1", group: "niepdNamaa", title: "الاستراتيجيات ومهارات تدريس نماذج التعلم الإلكتروني", hours: 10, skill: "التدريس الرقمي",
-    note: "تأكدي من المدة الحالية في منصة نمو.", brief: "اختيار استراتيجية التدريس المناسبة لنموذج التعلم الإلكتروني المستخدم.", url: "https://niepd.gov.sa/growth", direct: false },
+    brief: "اختيار استراتيجية التدريس المناسبة لنموذج التعلم الإلكتروني المستخدم.", url: "https://niepd.gov.sa/growth", direct: false },
   { id: "x2", group: "niepdNamaa", title: "الذكاء الاصطناعي التوليدي في التعليم", hours: 6, skill: "الذكاء الاصطناعي",
     brief: "أساسيات الذكاء التوليدي وهندسة الأوامر وتصميم أدوات التقويم باستخدام Microsoft Copilot.", url: "https://niepd.futurex.sa/courses/course-v1:NIEPD+W087+2026/about", direct: true },
   { id: "x3", group: "niepdNamaa", title: "التصميم التعليمي", hours: 12, skill: "التصميم التعليمي",
