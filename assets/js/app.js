@@ -85,6 +85,8 @@
     sel.innerHTML = (blank ? '<option value="">اختاري المادة</option>' : "") + all.filter(function (s) { return !s.upper; }).map(opt).join("") + (up.length ? '<optgroup label="للصفوف العليا">' + up.map(opt).join("") + "</optgroup>" : "");
     if (all.some(function (s) { return s.title === keep; })) sel.value = keep;
   }
+  /* مسار التنقل في رؤوس الصفحات الداخلية */
+  $$(".page-head > .wrap").forEach(function (w) { var h = $("h1", w); w.insertAdjacentHTML("afterbegin", '<nav class="crumb" aria-label="موقعك في المنصة"><a href="index.html">الرئيسية</a><span aria-current="page">' + esc(h.textContent) + "</span></nav>"); });
   window.AfaqUI = { tracks: tracks, guide: guide, subjectOptions: subjectOptions, hoursText: hoursText, countText: countText, options: options, art: art, mini: mini, card: card, $: $, $$: $$, esc: esc, link: link, toast: toast, copy: copy, print: printEl };
 
   $$("[data-scene]").forEach(function (e) { e.innerHTML = AfaqArt.scene(e.dataset.scene); });
