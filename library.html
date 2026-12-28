@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>آفاق مهنية | المكتبة المهنية</title>
-<meta name="description" content="معايير وأدلة ومصادر رسمية مختارة للمعلمات.">
+<meta name="description" content="أدلة ومعايير ولوائح من الجهات الرسمية مع الفائدة المهنية لكل مرجع.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
-<meta name="theme-color" content="#293C46">
-<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/fonts.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; frame-src https://www.youtube-nocookie.com; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="theme-color" content="#FBF7F9">
+<link rel="icon" href="assets/img/icon.png" type="image/png">
+<link rel="stylesheet" href="assets/css/fonts.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="assets/css/site.css">
 <script src="assets/js/layout.js"></script>
 </head>
@@ -17,10 +17,10 @@
 <script>AfaqLayout.head();</script>
 <main id="main" tabindex="-1">
 <noscript><p class="wrap">تحتاج هذه المنصة إلى تفعيل JavaScript في المتصفح لعرض المحتوى والأدوات.</p></noscript>
-<section class="page-head"><div class="wrap"><h1>المكتبة المهنية</h1><p class="lead">معايير وأدلة من جهاتها الأصلية. الملخصات من إعداد المنصة، والمرجع المعتمد هو المستند في موقع الجهة.</p></div></section>
+<section class="page-head"><svg class="arcs" viewBox="0 0 780 560" preserveAspectRatio="xMinYMin slice" aria-hidden="true"><circle cx="150" cy="120" r="70"/><circle cx="150" cy="120" r="114"/><circle cx="150" cy="120" r="158"/><circle cx="150" cy="120" r="202"/><circle cx="150" cy="120" r="246"/><circle cx="150" cy="120" r="290"/><circle cx="150" cy="120" r="334"/><circle cx="150" cy="120" r="378"/><circle cx="150" cy="120" r="422"/><circle cx="150" cy="120" r="466"/><circle class="dot" cx="150" cy="120" r="26"/></svg><div class="wrap"><h1>المكتبة المهنية</h1><p class="lead">أدلة ومعايير ولوائح من جهاتها الرسمية، ومع كل مرجع ما يفيدك فيه.</p></div></section>
 <section class="section"><div class="wrap">
-<div class="filters"><div class="field"><label for="lq">بحث في المراجع</label><input type="search" id="lq" autocomplete="off"></div><div class="field"><label for="lSkill">المهارة</label><select id="lSkill"><option value="">كل المهارات</option></select></div><div class="field"><label for="lOrg">الجهة</label><select id="lOrg"><option value="">كل الجهات</option></select></div></div>
-<p class="count" id="lCount" role="status"></p><ul class="lib" id="lList"></ul></div></section>
+<div class="filters"><div class="field"><label for="lq">بحث في المراجع</label><input type="search" id="lq" autocomplete="off"></div><div class="field"><label for="lSkill">المجال</label><select id="lSkill"><option value="">كل المجالات</option></select></div><div class="field"><label for="lOrg">الجهة</label><select id="lOrg"><option value="">كل الجهات</option></select></div></div>
+<p class="count" id="lCount" role="status"></p><h2 class="sr">المراجع</h2><div class="ref-grid"><div class="ref" id="openBook" role="region" aria-live="polite" aria-label="تفاصيل المرجع"></div><ul class="refs" id="lList"></ul></div></div></section>
 </main>
 <script>AfaqLayout.foot();</script>
 <script src="data/programs.js"></script>

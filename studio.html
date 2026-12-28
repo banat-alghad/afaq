@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>آفاق مهنية | استوديو الذكاء الاصطناعي</title>
-<meta name="description" content="مصمم أوامر ومكتبة أوامر تعليمية وميثاق للاستخدام المسؤول.">
+<meta name="description" content="مصمم أوامر ومكتبة أوامر تعليمية ودليل أدوات وميثاق للاستخدام المسؤول.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
-<meta name="theme-color" content="#293C46">
-<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/fonts.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; frame-src https://www.youtube-nocookie.com; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="theme-color" content="#FBF7F9">
+<link rel="icon" href="assets/img/icon.png" type="image/png">
+<link rel="stylesheet" href="assets/css/fonts.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="assets/css/site.css">
 <script src="assets/js/layout.js"></script>
 </head>
@@ -17,27 +17,24 @@
 <script>AfaqLayout.head();</script>
 <main id="main" tabindex="-1">
 <noscript><p class="wrap">تحتاج هذه المنصة إلى تفعيل JavaScript في المتصفح لعرض المحتوى والأدوات.</p></noscript>
-<section class="page-head"><div class="wrap"><h1>استوديو الذكاء الاصطناعي</h1><p class="lead">اكتبي أمرًا واضحًا، وانسخيه إلى الأداة التي تتيحها مدرستك، ثم راجعي الناتج بعينك التربوية قبل استخدامه.</p></div></section>
-<section class="section" id="builder"><div class="wrap">
-<h2>مصمم الأوامر</h2><p class="lead">يركّب نصًا جاهزًا من اختياراتك داخل المتصفح، ولا يتصل بأي نموذج ذكاء اصطناعي.</p>
-<div class="workbench" style="margin-top:28px">
+<section class="page-head st-hero"><svg class="arcs" viewBox="0 0 780 560" preserveAspectRatio="xMinYMin slice" aria-hidden="true"><circle cx="150" cy="120" r="70"/><circle cx="150" cy="120" r="114"/><circle cx="150" cy="120" r="158"/><circle cx="150" cy="120" r="202"/><circle cx="150" cy="120" r="246"/><circle cx="150" cy="120" r="290"/><circle cx="150" cy="120" r="334"/><circle cx="150" cy="120" r="378"/><circle cx="150" cy="120" r="422"/><circle cx="150" cy="120" r="466"/><circle class="dot" cx="150" cy="120" r="26"/></svg><div class="wrap"><div><h1>استوديو الذكاء الاصطناعي</h1><p class="lead">اكتبي أمرًا واضحًا، وانسخيه إلى الأداة المتاحة لك، ثم راجعي الناتج بعينك التربوية قبل استخدامه.</p></div>
+<p class="st-name" lang="en" dir="ltr">AFAQ AI Studio</p>
+<nav aria-label="أقسام الاستوديو"><ul><li><a href="#builder">مصمم الأوامر</a></li><li><a href="#prompts">مكتبة الأوامر</a></li><li><a href="#platforms">دليل الأدوات</a></li><li><a href="#charter">الاستخدام المسؤول</a></li></ul></nav></div></section>
+<section class="section bare" id="builder"><div class="wrap"><div class="bgrid"><div class="panel bform"><h2>مصمم الأوامر</h2><p>يركّب النص من اختياراتك داخل المتصفح، ولا يتصل بأي نموذج ذكاء اصطناعي.</p>
 <form id="bForm" novalidate>
-<div class="field"><label for="bTask">المهمة</label><select id="bTask"></select></div>
-<div class="grid2"><div class="field"><label for="bSubject">المادة</label><input type="text" id="bSubject" aria-describedby="bSubjectErr"><span class="err" id="bSubjectErr"></span></div>
-<div class="field"><label for="bGrade">الصف</label><select id="bGrade"><option>الأول الابتدائي</option><option>الثاني الابتدائي</option><option>الثالث الابتدائي</option><option>الرابع الابتدائي</option><option>الخامس الابتدائي</option><option>السادس الابتدائي</option></select></div></div>
+<div class="field"><label for="bTask">نوع المهمة</label><select id="bTask"></select><span class="err" id="bTaskErr"></span></div>
+<div class="grid2"><div class="field"><label for="bSubject">المادة</label><input type="text" id="bSubject" aria-describedby="bSubjectErr"><span class="err" id="bSubjectErr"></span></div><div class="field"><label for="bGrade">الصف</label><select id="bGrade"><option>الأول الابتدائي</option><option>الثاني الابتدائي</option><option>الثالث الابتدائي</option><option>الرابع الابتدائي</option><option>الخامس الابتدائي</option><option>السادس الابتدائي</option></select><span class="err" id="bGradeErr"></span></div></div>
 <div class="field"><label for="bTopic">الموضوع</label><input type="text" id="bTopic" aria-describedby="bTopicErr"><span class="err" id="bTopicErr"></span></div>
 <div class="field"><label for="bOutcome">ناتج التعلم</label><textarea id="bOutcome" aria-describedby="bOutcomeErr"></textarea><span class="err" id="bOutcomeErr"></span></div>
+<div class="grid2"><div class="field"><label for="bLevel">مستوى الطالبات</label><select id="bLevel"><option value="">دون تحديد</option><option>متفاوت داخل الصف</option><option>يحتجن إلى دعم</option><option>متوسط</option><option>متقدم</option></select><span class="err" id="bLevelErr"></span></div><div class="field"><label for="bFormat">نوع المخرج</label><select id="bFormat"><option value="">كما يقترحه الأمر</option><option>جدول</option><option>نقاط مختصرة</option><option>ورقة جاهزة للطباعة</option><option>محتوى شرائح عرض</option></select><span class="err" id="bFormatErr"></span></div></div>
 <div class="field"><label for="bNeeds">متطلبات إضافية</label><span class="hint" id="bNeedsHint">مثل المواد المتاحة أو طريقة العمل. لا تكتبي أسماء طالبات أو بياناتهن.</span><textarea id="bNeeds" aria-describedby="bNeedsHint bNeedsErr"></textarea><span class="err" id="bNeedsErr"></span></div>
-<div class="btn-row"><button class="btn" type="submit">إنشاء الأمر</button><button class="btn quiet" type="button" id="bSample">تجربة بمثال</button><button class="btn quiet" type="reset">إعادة ضبط</button></div>
-</form>
-<div class="result" id="bResult"><div class="result-bar"><h3><label for="bOut">نص الأمر</label></h3><button class="btn sm" type="button" id="bCopy" disabled>نسخ الأمر</button></div><textarea id="bOut" rows="18" placeholder="املئي الحقول ثم اضغطي «إنشاء الأمر». يمكنك تعديل النص هنا قبل نسخه."></textarea></div>
-</div></div></section>
-<section class="section tint" id="prompts"><div class="wrap"><h2>مكتبة الأوامر</h2><p class="lead">لكل أمر دور وسياق ومدخلات وقيود ومخرج ومعايير مراجعة. استبدلي ما بين القوسين [ ] قبل الاستخدام.</p>
-<div class="filters" style="margin-top:22px"><div class="field"><label for="kKind">الغرض</label><select id="kKind"><option value="">كل الأغراض</option></select></div></div><p class="count" id="kCount" role="status"></p><div id="pList"></div></div></section>
-<section class="section" id="platforms"><div class="wrap"><h2>أدوات رقمية للتطبيق</h2><p class="lead">تعتمد إتاحتها على حسابك التعليمي وسياسة المدرسة، وإدراجها هنا لا يعني اعتمادًا وزاريًا لها.</p><ul class="lib" id="aiTools" style="margin-top:24px"></ul></div></section>
-<section class="section tint" id="charter"><div class="wrap"><h2>ميثاق الاستخدام المسؤول</h2>
-<ul class="charter"><li><b>لا بيانات شخصية</b>لا تُدخلي أسماء الطالبات أو صورهن أو أرقامهن أو ظروفهن في أي أداة.</li><li><b>لا قرارات تقويم آلية</b>الدرجة والحكم على الأداء قرار المعلمة، والأداة تساعد في الإعداد فقط.</li><li><b>مراجعة المحتوى والمنهج</b>طابقي الناتج مع الكتاب المدرسي ونواتج التعلم المعتمدة وعمر الطالبات.</li><li><b>احترام الحقوق</b>لا تنسخي محتوى محميًا، واذكري المصدر، وراجعي رخصة الصور والنصوص.</li><li><b>التحقق من الدقة</b>قد تخطئ الأداة بثقة. تحققي من الحقائق والأرقام والمراجع من مصدر أصلي.</li><li><b>الالتزام بسياسة المدرسة</b>استخدمي الأدوات والحسابات المسموح بها، واسألي الإدارة عند الشك.</li></ul>
-<p style="margin-top:12px">للاستزادة: <a href="library.html#l11">الدليل الإرشادي لاستخدام الذكاء الاصطناعي التوليدي</a>، و<a href="library.html#l12">دليل هندسة الأوامر في التعليم</a>، و<a href="library.html#l4">إطار الذكاء الاصطناعي في التعليم الرقمي</a>.</p></div></section>
+<div class="btn-row"><button class="btn" type="submit">إنشاء الأمر</button><button class="btn quiet" type="button" id="bSample">تجربة بمثال</button><button class="btn quiet" type="reset">إعادة ضبط</button></div></form></div>
+<div class="panel tint bout" id="bResult"><div class="result-bar"><h3><label for="bOut">نص الأمر</label></h3><button class="btn sm" type="button" id="bCopy" disabled>نسخ الأمر</button></div><textarea id="bOut" rows="22" placeholder="املئي الحقول ثم اضغطي «إنشاء الأمر». يمكنك تعديل النص هنا قبل نسخه."></textarea></div></div></div></section>
+<section class="section" id="prompts"><div class="wrap"><div class="head-split"><h2>مكتبة الأوامر المهنية</h2><p>لكل أمر دور وسياق وقيود ومخرج ومعايير مراجعة. استبدلي ما بين القوسين [ ] قبل الاستخدام.</p></div>
+<div class="filters"><div class="field"><label for="kq">بحث في الأوامر</label><input type="search" id="kq" autocomplete="off"></div><div class="field"><label for="kKind">الغرض</label><select id="kKind"><option value="">كل الأغراض</option></select></div></div><p class="count" id="kCount" role="status"></p><div class="prompts" id="pList"></div></div></section>
+<section class="section ai-dir" id="platforms"><div class="wrap"><h2>دليل الأدوات الرقمية والذكية</h2><div class="ai-cols"><div><h3>خدمات Microsoft 365 بالحساب التعليمي</h3><ul id="ai-account"></ul></div><div><h3>أدوات مساندة</h3><ul id="ai-support"></ul></div></div><p class="notice">تختلف الإتاحة بحسب حسابك وسياسة المدرسة. إدراج الأداة هنا لا يعني اعتمادًا وزاريًا لها.</p></div></section>
+<section class="section tint-sec" id="charter"><div class="wrap"><h2>ميثاق الاستخدام المسؤول</h2><ul class="charter"><li><h3>لا بيانات شخصية</h3><p>لا تُدخلي أسماء الطالبات أو صورهن أو أرقامهن أو ظروفهن في أي أداة.</p></li><li><h3>القرار قرارك</h3><p>الدرجة والحكم على الأداء مسؤولية المعلمة. الأداة تساعد في الإعداد فقط.</p></li><li><h3>تحققي من الدقة</h3><p>قد تخطئ الأداة بثقة. راجعي الحقائق والأرقام والمراجع من مصدر أصلي.</p></li><li><h3>طابقي المنهج</h3><p>قارني الناتج بالكتاب المدرسي ونواتج التعلم وعمر الطالبات.</p></li><li><h3>احترمي الحقوق</h3><p>لا تنسخي محتوى محميًا، واذكري المصدر، وراجعي رخصة الصور والنصوص.</p></li><li><h3>التزمي بسياسة المدرسة</h3><p>استخدمي الأدوات والحسابات المسموح بها، واسألي الإدارة عند الشك.</p></li></ul>
+<p>أعدته المنصة استرشادًا بموضوعات <a href="library.html#l11">الدليل الإرشادي للذكاء الاصطناعي التوليدي</a> و<a href="library.html#l12">دليل هندسة الأوامر في التعليم</a> و<a href="library.html#l4">إطار الذكاء الاصطناعي في التعليم الرقمي</a>. والوثائق الرسمية هي المرجع.</p></div></section>
 </main>
 <script>AfaqLayout.foot();</script>
 <script src="data/programs.js"></script>

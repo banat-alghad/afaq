@@ -13,7 +13,7 @@ AFAQ.toolList = [
 AFAQ.needs = [
   { id: "plan", title: "التخطيط", ask: "أريد درسًا واضح الهدف ومضبوط الزمن",
     tool: { title: "مخطط الحصة الذكي", href: "tools.html#planner" },
-    ref: { title: "أدلة ومهارات المعلم الرقمية", href: "https://externalbacktoschool.moe.gov.sa/education/teacher" },
+    ref: { title: "دليل المعلم في التعليم الإلكتروني", href: "library.html#l19" },
     learn: { title: "برنامج التخطيط للتدريس", href: "https://niepd.futurex.sa/courses/course-v1:NIEPD+prg7-1+2025/about" } },
   { id: "diff", title: "التدريس المتمايز", ask: "أريد نشاطًا واحدًا يناسب مستويات متعددة",
     tool: { title: "مصمم التدريس المتمايز", href: "tools.html#differentiation" },
@@ -36,12 +36,15 @@ AFAQ.needs = [
     ref: { title: "دليل أنشطة التطوير المهني التعليمي", href: "https://niepd.gov.sa/pd-guide" },
     learn: { title: "برنامج مجتمعات التعلم المهنية", href: "https://niepd.futurex.sa/courses/course-v1:NIEPD+prg3-1+2025/about" } }
 ];
+/* group: "account" خدمات بالحساب التعليمي، و "support" أدوات مساندة. */
 AFAQ.aiTools = [
-  { name: "Microsoft Copilot", use: "مسودات الدروس والأسئلة وإعادة الصياغة.", access: "ادخلي بالحساب التعليمي. يُستخدم في برنامج المعهد الوطني عن الذكاء التوليدي.", url: "https://copilot.microsoft.com/" },
-  { name: "Canva for Education", use: "العروض وأوراق العمل والملصقات التعليمية.", access: "يتطلب تحقق Canva من أهلية المعلمة، وموافقة المدرسة قبل استخدامه مع الطالبات.", url: "https://www.canva.com/education/" },
-  { name: "Microsoft Forms", use: "الاختبارات القصيرة وجمع الاستجابات.", access: "ضمن الحساب التعليمي في Microsoft 365.", url: "https://forms.office.com/" },
-  { name: "Microsoft Teams", use: "الفصول الافتراضية والواجبات والتواصل الصفي.", access: "ضمن الحساب التعليمي في Microsoft 365.", url: "https://teams.microsoft.com/" },
-  { name: "OneNote", use: "دفتر ملاحظات الصف والتغذية الراجعة.", access: "ضمن الحساب التعليمي في Microsoft 365.", url: "https://www.onenote.com/" },
-  { name: "PowerPoint وExcel", use: "العروض التعليمية وتنظيم البيانات المجهلة.", access: "من بوابة Microsoft 365 بالحساب التعليمي.", url: "https://www.microsoft365.com/" },
-  { name: "Sway", use: "صفحات تعليمية تفاعلية قصيرة.", access: "متاح عبر المتصفح فقط.", url: "https://sway.cloud.microsoft/" }
+  { name: "Microsoft Teams", group: "account", use: "الفصول الافتراضية والواجبات والتواصل الصفي.", access: "الدخول بالحساب التعليمي.", url: "https://teams.microsoft.com/" },
+  { name: "Microsoft Forms", group: "account", use: "اختبارات قصيرة وبطاقات خروج واستطلاع فهم سريع.", access: "الدخول بالحساب التعليمي.", url: "https://forms.office.com/" },
+  { name: "Microsoft PowerPoint", group: "account", use: "عروض الدرس وبطاقات الأنشطة والقصص المصورة.", access: "من بوابة Microsoft 365 بالحساب التعليمي.", url: "https://www.microsoft365.com/" },
+  { name: "Microsoft Excel", group: "account", use: "تنظيم درجات دون أسماء ورسم توزيعها.", access: "من بوابة Microsoft 365 بالحساب التعليمي.", url: "https://www.microsoft365.com/" },
+  { name: "Microsoft OneNote", group: "account", use: "دفتر ملاحظات الصف والتغذية الراجعة الفردية.", access: "الدخول بالحساب التعليمي.", url: "https://www.onenote.com/" },
+  { name: "Microsoft Sway", group: "account", use: "صفحة درس تفاعلية قصيرة تُشارك برابط.", access: "عبر المتصفح بالحساب التعليمي.", url: "https://sway.cloud.microsoft/" },
+  { name: "Microsoft Copilot", group: "support", use: "مسودات الدروس والأسئلة وتبسيط النصوص.", access: "تختلف المزايا بحسب نوع الحساب. يتناوله برنامج المعهد الوطني في الذكاء التوليدي.", url: "https://copilot.microsoft.com/" },
+  { name: "Microsoft Designer", group: "support", use: "صور وبطاقات بصرية للدرس.", access: "يعمل بحساب Microsoft شخصي، وقد لا يقبل الحساب التعليمي. لا تستخدميه مع بيانات الطالبات.", url: "https://designer.microsoft.com/" },
+  { name: "Canva for Education", group: "support", use: "أوراق عمل وملصقات وعروض تعليمية.", access: "يتطلب تحقق Canva من أهلية المعلمة، وموافقة المدرسة قبل استخدامه مع الطالبات.", url: "https://www.canva.com/education/" }
 ];
