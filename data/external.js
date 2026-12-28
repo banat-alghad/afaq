@@ -1,9 +1,10 @@
-/* الفرص الخارجية. direct: true إذا كان الرابط لصفحة البرنامج نفسها، و false إذا كان لصفحة المنصة العامة. */
+/* الفرص الخارجية. logo اختياري: شعار الجهة المقدمة، ويظهر اسم المنصة وحده إذا غاب.
+   direct: true إذا كان الرابط لصفحة البرنامج نفسها، و false إذا كان لصفحة المنصة العامة. */
 window.AFAQ = window.AFAQ || {};
 AFAQ.providers = {
-  niepdNamaa: { name: "المعهد الوطني للتطوير المهني التعليمي", platform: "منصة نمو", url: "https://niepd.gov.sa/growth",
+  niepdNamaa: { name: "المعهد الوطني للتطوير المهني التعليمي", platform: "منصة نمو", logo: "assets/img/niepd-logo.webp", url: "https://niepd.gov.sa/growth",
     note: "برامج مهنية تخصصية لشاغلي الوظائف التعليمية." },
-  niepdValues: { name: "المعهد الوطني للتطوير المهني التعليمي", platform: "بوابة برامج المعهد", url: "https://niepd.futurex.sa/p/general_pedagogical_track/",
+  niepdValues: { name: "المعهد الوطني للتطوير المهني التعليمي", platform: "بوابة برامج المعهد", logo: "assets/img/niepd-logo.webp", url: "https://niepd.futurex.sa/p/general_pedagogical_track/",
     note: "برامج القيم والهوية والمسؤولية المهنية ضمن المسار التربوي العام." },
   abaad: { name: "وزارة التعليم", platform: "منصة أبعاد", url: "https://moe.futurex.sa/",
     note: "برامج السلامة والالتزام المؤسسي لمنسوبي التعليم." }

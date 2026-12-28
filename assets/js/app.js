@@ -64,7 +64,31 @@
   function mini(id) { return '<svg class="mini" viewBox="0 0 320 190" aria-hidden="true">' + MINI[id] + "</svg>"; }
   function card(id, href, title, text) { return '<li class="piece pc-' + id + '"><div class="plate">' + mini(id) + '</div><h3><a href="' + href + '">' + esc(title) + "</a></h3><p>" + esc(text) + "</p></li>"; }
   function hoursText(h) { return h === 2 ? "ساعتان" : h + (h <= 10 ? " ساعات" : " ساعة"); }
-  window.AfaqUI = { hoursText: hoursText, countText: countText, options: options, art: art, mini: mini, card: card, $: $, $$: $$, esc: esc, link: link, toast: toast, copy: copy, print: printEl };
+  /* بطاقة برنامج في منصته */
+  function course(x) {
+    var pr = D.providers[x.group];
+    return '<article class="course" id="' + x.id + '"><div class="c-art">' + AfaqArt.scene(x.id) + '</div><div class="c-main"><p class="cat">' + esc(x.skill) + "، " + hoursText(x.hours) + "</p><h4>" + esc(x.title) + "</h4><p>" + esc(x.brief) + "</p>" + (x.note ? '<p class="note">' + esc(x.note) + "</p>" : "") + link(x.url, x.direct ? "افتحي البرنامج في " + pr.platform : "افتحي " + pr.platform, "btn sm") + "</div></article>";
+  }
+  function tracks(list, h) {
+    return Object.keys(D.providers).map(function (g) {
+      var items = list.filter(function (x) { return x.group === g; }), pr = D.providers[g]; if (!items.length) return "";
+      return '<section class="provider"><div class="plat">' + (pr.logo ? '<img src="' + pr.logo + '" width="560" height="182" alt="شعار ' + esc(pr.name) + '">' : "") + "<" + h + ">" + esc(pr.platform) + "</" + h + '><p class="org">' + esc(pr.name) + "</p><p>" + esc(pr.note) + "</p>" + link(pr.url, "زيارة المنصة", "go") + '</div><div class="cards n' + Math.min(items.length, 3) + '">' + items.map(course).join("") + "</div></section>";
+    }).join("");
+  }
+  /* دليل الاستخدام */
+  function guide(id) {
+    var g = D.guides[id]; if (!g) return "";
+    return '<section class="guide no-print" aria-labelledby="gd-' + id + '"><div class="g-top"><h2 id="gd-' + id + '">دليل الاستخدام: ' + esc(g.title) + "</h2><p>" + esc(g.use) + '</p></div><ol class="g-steps">' + g.steps.map(function (s, i) { return '<li><i aria-hidden="true">' + (i + 1) + "</i><h3>" + esc(s[0]) + "</h3><p>" + esc(s[1]) + "</p></li>"; }).join("") + '</ol><div class="g-more"><div><h3>متى يفيدك؟</h3><ul>' + g.when.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") + "</ul></div><div><h3>بماذا تخرجين؟</h3><p>" + esc(g.get) + "</p></div><div><h3>نصيحة</h3><p>" + esc(g.tip) + "</p></div></div></section>";
+  }
+  function subjectOptions(sel, grade, blank) {
+    var keep = sel.value, all = D.subjectsFor(grade), opt = function (s) { return "<option>" + esc(s.title) + "</option>"; }, up = all.filter(function (s) { return s.upper; });
+    sel.innerHTML = (blank ? '<option value="">اختاري المادة</option>' : "") + all.filter(function (s) { return !s.upper; }).map(opt).join("") + (up.length ? '<optgroup label="للصفوف العليا">' + up.map(opt).join("") + "</optgroup>" : "");
+    if (all.some(function (s) { return s.title === keep; })) sel.value = keep;
+  }
+  window.AfaqUI = { tracks: tracks, guide: guide, subjectOptions: subjectOptions, hoursText: hoursText, countText: countText, options: options, art: art, mini: mini, card: card, $: $, $$: $$, esc: esc, link: link, toast: toast, copy: copy, print: printEl };
+
+  $$("[data-scene]").forEach(function (e) { e.innerHTML = AfaqArt.scene(e.dataset.scene); });
+  $$("[data-guide]").forEach(function (e) { e.innerHTML = guide(e.dataset.guide); });
 
   /* القائمة */
   var mb = $("#menuBtn"), nav = $("#nav");
@@ -83,6 +107,7 @@
     D.videos.map(function (p) { return { k: "فيديو", t: p.title, b: p.org, x: p.track + p.skill + p.brief, h: "videos.html#" + p.id }; }),
     D.prompts.map(function (p, i) { return { k: "أمر جاهز", t: p.title, b: p.output, x: p.kind + p.context, h: "studio.html#prompt-" + (i + 1) }; }),
     D.aiTools.map(function (p) { return { k: "أداة رقمية", t: p.name, b: p.use, x: p.access, h: "studio.html#platforms" }; }),
+    D.subjects.map(function (s) { return { k: "مادة في الاستوديو", t: s.title, b: "أمثلة أوامر جاهزة وضابط خاص بالمادة", x: s.ideas.map(function (d) { return d[2]; }).join(" "), h: "studio.html#subjects" }; }),
     PAGES.map(function (p) { return { k: "صفحة", t: p[0], b: p[1], x: "", h: p[2] }; }));
   var dlg = document.createElement("dialog"); dlg.className = "search"; dlg.setAttribute("aria-label", "البحث في المنصة");
   dlg.innerHTML = '<div class="search-top"><div class="field"><label for="q">ابحثي في المنصة</label><input type="search" id="q" autocomplete="off" placeholder="مثال: الفروق الفردية"></div><button class="btn quiet" type="button" id="closeSearch">إغلاق</button></div><div class="search-res"><p class="count" id="qCount" role="status"></p><ul id="qRes"></ul></div>';
@@ -111,7 +136,7 @@
           if (f !== "all" && p.status !== f) return "";
           var tool = p.tool === "studio" ? { h: "studio.html", t: "استوديو الذكاء الاصطناعي" } : p.tool ? { h: "tools.html#" + p.tool, t: D.toolList.filter(function (t) { return t.id === p.tool; })[0].title } : null;
           var first = f === "all" && p.status === "soon" && (i === 0 || D.programs[i - 1].status === "done");
-          return '<li id="' + p.id + '" class="' + p.status + (first ? " first-soon" : "") + '">' + (first ? '' : "") + '<i class="node" aria-hidden="true">' + (i + 1) + '</i><div class="what"><p class="state">' + (p.status === "done" ? "تم التنفيذ عن بعد عبر Zoom" : "قريبًا") + "</p><h3>" + esc(p.title) + "</h3>" + (p.sub ? '<p class="sub">' + esc(p.sub) + "</p>" : "") + "<p>" + esc(p.brief) + '</p></div><dl><dt>الهدف</dt><dd>' + esc(p.goal) + "</dd>" + (p.resource ? "<dt>مورد مساند</dt><dd>" + link(p.resource.url, p.resource.title) + '<span class="hint">' + esc(p.resource.org) + "</span></dd>" : "") + (tool ? "<dt>أداة للتطبيق</dt><dd>" + link(tool.h, tool.t) + "</dd>" : "") + "</dl></li>";
+          return '<li id="' + p.id + '" class="' + p.status + (first ? " first-soon" : "") + '">' + '<div class="win"><span aria-hidden="true"><i></i><i></i><i></i></span>' + AfaqArt.scene(p.id) + '</div><div class="what"><p class="state">' + (p.status === "done" ? "تم التنفيذ عن بعد عبر Zoom" : "قريبًا") + "</p><h3>" + esc(p.title) + "</h3>" + (p.sub ? '<p class="sub">' + esc(p.sub) + "</p>" : "") + "<p>" + esc(p.brief) + '</p></div><dl><dt>الهدف</dt><dd>' + esc(p.goal) + "</dd>" + (p.resource ? "<dt>مورد مساند</dt><dd>" + link(p.resource.url, p.resource.title) + '<span class="hint">' + esc(p.resource.org) + "</span></dd>" : "") + (tool ? "<dt>أداة للتطبيق</dt><dd>" + link(tool.h, tool.t) + "</dd>" : "") + "</dl></li>";
         }).join("");
       }
       draw("all"); segmented($("#pFilter"), draw);
@@ -135,12 +160,7 @@
         var q = $("#xq").value, sk = $("#xSkill").value;
         var list = D.external.filter(function (x) { return (!sk || x.skill === sk) && L.matches([x.title, x.brief, x.skill, D.providers[x.group].name, D.providers[x.group].platform].join(" "), q); });
         $("#xCount").textContent = list.length ? countText(list.length, "برنامج واحد", "برنامجان", "برامج", "برنامجًا") + "، " + hoursText(list.reduce(function (a, x) { return a + x.hours; }, 0)) + " تدريبية متاحة." : "لا برامج بهذه التصفية. امسحي كلمة البحث أو اختاري كل المجالات.";
-        $("#xList").innerHTML = Object.keys(D.providers).map(function (g) {
-          var items = list.filter(function (x) { return x.group === g; }), pr = D.providers[g]; if (!items.length) return "";
-          return '<section class="provider"><div class="provider-head"><h3>' + esc(pr.platform) + "</h3><p>" + esc(pr.note) + "</p>" + link(pr.url, "زيارة المنصة") + '</div><div class="cards">' + items.map(function (x) {
-            return '<article class="course" id="' + x.id + '" style="--h:' + x.hours + '"><div class="c-main"><p class="cat">' + esc(x.skill) + "</p><h4>" + esc(x.title) + "</h4><p>" + esc(x.brief) + '</p><p class="org">تقدمه: ' + esc(pr.name) + "</p>" + (x.note ? '<p class="note">' + esc(x.note) + "</p>" : "") + '</div><div class="c-stub"><p class="hrs"><b>' + (x.hours === 2 ? "ساعتان" : x.hours) + "</b>" + (x.hours === 2 ? "" : x.hours <= 10 ? " ساعات" : " ساعة") + '</p><span class="cells" aria-hidden="true">' + new Array(x.hours + 1).join("<i></i>") + "</span>" + link(x.url, x.direct ? "صفحة البرنامج" : "زيارة المنصة", "btn sm") + "</div></article>";
-          }).join("") + "</div></section>";
-        }).join("");
+        $("#xList").innerHTML = tracks(list, "h3");
       }
       $("#xq").addEventListener("input", draw); $("#xSkill").addEventListener("change", draw); draw();
     },
@@ -195,20 +215,36 @@
 ["account", "support"].forEach(function (g) { $("#ai-" + g).innerHTML = D.aiTools.filter(function (t) { return t.group === g; }).map(function (t) { return "<li><h4 class=\"ltr\">" + link(t.url, t.name) + "</h4><p>" + esc(t.use) + '</p><p class="hint">' + esc(t.access) + "</p></li>"; }).join(""); });
       var f = $("#bForm"), out = $("#bOut");
       $("#bTask").innerHTML = D.prompts.map(function (p, i) { return '<option value="' + i + '">' + esc(p.title) + "</option>"; }).join("");
+      var bs = $("#bSubject"), bg = $("#bGrade");
+      function setSubject(title, grade) { if (grade != null) bg.selectedIndex = grade; subjectOptions(bs, bg.selectedIndex, true); bs.value = title; if (bs.selectedIndex < 0) bs.selectedIndex = 0; }
+      function pick(id, silent) {
+        var s = D.subjects.filter(function (x) { return x.id === id; })[0]; $$("#subj button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.id === id); });
+        $("#ideas").innerHTML = '<div class="i-note"><h3>' + esc(s.title) + "</h3><p><b>ضابط المادة:</b> " + esc(s.note) + '</p><p class="hint">الأمثلة للتوضيح. اختاري ما يوافق كتابك المدرسي.</p></div><ul>' + s.ideas.map(function (d, i) { return '<li><p class="cat">' + esc(d[0]) + "، الصف " + GRN[d[1] - 1] + "</p><h4>" + esc(d[2]) + "</h4><p>" + esc(d[3]) + '</p><button class="btn quiet sm" type="button" data-idea="' + i + '">اكتبي لي هذا الأمر</button></li>'; }).join("") + "</ul>";
+        if (!silent) setSubject(s.title, s.upper && bg.selectedIndex < 3 ? 3 : null);
+      }
+      var GRN = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس"];
+      $("#subj").innerHTML = [["لكل الصفوف", false], ["للصفوف العليا: الرابع والخامس والسادس", true]].map(function (g) { return '<div class="' + (g[1] ? "up" : "") + '"><h3>' + g[0] + '</h3><ul>' + D.subjects.filter(function (s) { return !!s.upper === g[1]; }).map(function (s) { return '<li><button type="button" data-id="' + s.id + '">' + AfaqArt.subject(s.id) + "<span>" + esc(s.title) + "</span></button></li>"; }).join("") + "</ul></div>"; }).join("");
+      $("#subj").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) pick(b.dataset.id); });
+      $("#ideas").addEventListener("click", function (e) {
+        var b = e.target.closest("[data-idea]"); if (!b) return; var s = D.subjects.filter(function (x) { return x.id === $("#subj [aria-pressed=true]").dataset.id; })[0], d = s.ideas[b.dataset.idea];
+        f.reset(); $("#bTask").value = D.prompts.map(function (p) { return p.title; }).indexOf(d[0]); setSubject(s.title, d[1] - 1); $("#bTopic").value = d[2]; $("#bOutcome").value = d[3]; f.requestSubmit(); $("#builder").scrollIntoView();
+      });
+      setSubject("", null); pick(D.subjects[0].id, true);
+      bg.addEventListener("change", function () { subjectOptions(bs, bg.selectedIndex, true); });
       function vals() { return { subject: $("#bSubject").value.trim(), grade: $("#bGrade").value, topic: $("#bTopic").value.trim(), outcome: $("#bOutcome").value.trim(), needs: $("#bNeeds").value.trim(), level: $("#bLevel").value, format: $("#bFormat").value }; }
       function setErr(id, msg) { var i = $("#" + id), e = $("#" + id + "Err"); i.setAttribute("aria-invalid", !!msg); e.textContent = msg || ""; return !!msg; }
       f.addEventListener("submit", function (e) {
         e.preventDefault(); var v = vals(), p = D.prompts[$("#bTask").value], needsReq = p.inputs.indexOf("[المتطلبات]") >= 0;
-        var bad = [setErr("bSubject", v.subject ? "" : "اكتبي المادة."), setErr("bTopic", v.topic ? "" : "اكتبي موضوع الدرس."), setErr("bOutcome", v.outcome || p.inputs.indexOf("[الناتج]") < 0 ? "" : "اكتبي ناتج التعلم الذي تريدين تحقيقه."), setErr("bNeeds", v.needs || !needsReq ? "" : "هذه المهمة تحتاج تفاصيل: " + p.inputs.match(/([^.]*?):?\s*\[المتطلبات\]/)[1].trim() + ".")];
+        var bad = [setErr("bSubject", v.subject ? "" : "اختاري المادة."), setErr("bTopic", v.topic ? "" : "اكتبي موضوع الدرس."), setErr("bOutcome", v.outcome || p.inputs.indexOf("[الناتج]") < 0 ? "" : "اكتبي ناتج التعلم الذي تريدين تحقيقه."), setErr("bNeeds", v.needs || !needsReq ? "" : "هذه المهمة تحتاج تفاصيل: " + p.inputs.match(/([^.]*?):?\s*\[المتطلبات\]/)[1].trim() + ".")];
         if (bad.indexOf(true) >= 0) { $("[aria-invalid=true]", f).focus(); return; }
         out.value = D.composePrompt(p, v); $("#bCopy").disabled = false; toast("الأمر جاهز للمراجعة والنسخ"); if (innerWidth < 980) $("#bResult").scrollIntoView();
       });
-      f.addEventListener("reset", function () { out.value = ""; $("#bCopy").disabled = true; ["bSubject", "bTopic", "bOutcome", "bNeeds"].forEach(function (i) { setErr(i, ""); }); });
-      $("#bSample").addEventListener("click", function () { f.reset(); $("#bTask").value = 2; $("#bLevel").selectedIndex = 1; $("#bSubject").value = "العلوم"; $("#bGrade").value = "الرابع الابتدائي"; $("#bTopic").value = "حالات المادة"; $("#bOutcome").value = "تقارن الطالبة بين حالات المادة الثلاث من حيث الشكل والحجم"; $("#bNeeds").value = "استخدام خامات متوفرة في الصف، والعمل في مجموعات ثلاثية"; f.requestSubmit(); });
+      f.addEventListener("reset", function () { setTimeout(function () { if (!bs.value) subjectOptions(bs, bg.selectedIndex, true); }); out.value = ""; $("#bCopy").disabled = true; ["bSubject", "bTopic", "bOutcome", "bNeeds"].forEach(function (i) { setErr(i, ""); }); });
+      $("#bSample").addEventListener("click", function () { f.reset(); $("#bTask").value = 2; $("#bLevel").selectedIndex = 1; setSubject("العلوم", 3); $("#bTopic").value = "حالات المادة"; $("#bOutcome").value = "تقارن الطالبة بين حالات المادة الثلاث من حيث الشكل والحجم"; $("#bNeeds").value = "استخدام خامات متوفرة في الصف، والعمل في مجموعات ثلاثية"; f.requestSubmit(); });
       $("#bCopy").addEventListener("click", function () { copy(out.value); });
       options($("#kKind"), D.prompts.map(function (p) { return p.kind; }));
       var qs = new URLSearchParams(location.search);
-      if (D.prompts[qs.get("t")]) $("#bTask").value = qs.get("t"); if (qs.get("s")) $("#bSubject").value = qs.get("s").slice(0, 60); if (/^[0-5]$/.test(qs.get("g") || "")) $("#bGrade").selectedIndex = +qs.get("g");
+      if (D.prompts[qs.get("t")]) $("#bTask").value = qs.get("t"); if (qs.get("s")) { setSubject(qs.get("s"), /^[0-5]$/.test(qs.get("g") || "") ? +qs.get("g") : null); D.subjects.forEach(function (s) { if (s.title === bs.value) pick(s.id, true); }); }
       var FT = [["الدور", "role"], ["السياق", "context"], ["المدخلات", "inputs"], ["القيود", "limits"], ["المخرج", "output"], ["معايير المراجعة", "review"]];
       function draw() {
         var k = $("#kKind").value, kq = $("#kq").value, n = 0;

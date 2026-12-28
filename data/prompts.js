@@ -72,9 +72,11 @@ window.AFAQ = window.AFAQ || {};
   ];
   AFAQ.composePrompt = function (p, v) {
     v = v || {};
+    var note = (AFAQ.subjects || []).filter(function (s) { return s.title === v.subject; }).map(function (s) { return s.note; })[0];
     var map = { "[المادة]": v.subject, "[الصف]": v.grade, "[الموضوع]": v.topic, "[الناتج]": v.outcome, "[المتطلبات]": v.needs };
     var text = ["الدور: " + p.role, "السياق: " + p.context, "المدخلات: " + p.inputs, "القيود: " + p.limits,
       (v.needs && p.inputs.indexOf("[المتطلبات]") < 0) ? "متطلبات إضافية: " + v.needs : "",
+      note ? "ضابط المادة: " + note : "",
       v.level ? "مستوى الطالبات: " + v.level + "." : "",
       "المخرج المطلوب: " + p.output + (v.format ? " قدّم الناتج في صورة: " + v.format + "." : ""),
       "ضوابط ثابتة: تأكد من الدقة العلمية. راعِ الفروق الفردية بين الطالبات. لا تطلب أسماء الطالبات أو بياناتهن ولا تستخدمها. لا تختلق مراجع أو إحصاءات.", "راجع قبل التسليم: " + p.review,

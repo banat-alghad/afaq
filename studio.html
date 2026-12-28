@@ -17,13 +17,15 @@
 <script>AfaqLayout.head();</script>
 <main id="main" tabindex="-1">
 <noscript><p class="wrap">تحتاج هذه المنصة إلى تفعيل JavaScript في المتصفح لعرض المحتوى والأدوات.</p></noscript>
-<section class="page-head st-hero"><svg class="arcs" viewBox="0 0 780 560" preserveAspectRatio="xMinYMin slice" aria-hidden="true"><circle cx="150" cy="120" r="70"/><circle cx="150" cy="120" r="114"/><circle cx="150" cy="120" r="158"/><circle cx="150" cy="120" r="202"/><circle cx="150" cy="120" r="246"/><circle cx="150" cy="120" r="290"/><circle cx="150" cy="120" r="334"/><circle cx="150" cy="120" r="378"/><circle cx="150" cy="120" r="422"/><circle cx="150" cy="120" r="466"/><circle class="dot" cx="150" cy="120" r="26"/></svg><div class="wrap"><div><h1>استوديو الذكاء الاصطناعي</h1><p class="lead">اكتبي أمرًا واضحًا، وانسخيه إلى الأداة المتاحة لك، ثم راجعي الناتج بعينك التربوية قبل استخدامه.</p></div>
+<section class="page-head st-hero"><svg class="arcs" viewBox="0 0 780 560" preserveAspectRatio="xMinYMin slice" aria-hidden="true"><circle cx="150" cy="120" r="70"/><circle cx="150" cy="120" r="114"/><circle cx="150" cy="120" r="158"/><circle cx="150" cy="120" r="202"/><circle cx="150" cy="120" r="246"/><circle cx="150" cy="120" r="290"/><circle cx="150" cy="120" r="334"/><circle cx="150" cy="120" r="378"/><circle cx="150" cy="120" r="422"/><circle cx="150" cy="120" r="466"/><circle class="dot" cx="150" cy="120" r="26"/></svg><div class="head-art" data-scene="x2"></div><div class="wrap"><div><h1>استوديو الذكاء الاصطناعي</h1><p class="lead">اكتبي أمرًا واضحًا، وانسخيه إلى الأداة المتاحة لك، ثم راجعي الناتج بعينك التربوية قبل استخدامه.</p></div>
 <p class="st-name" lang="en" dir="ltr">AFAQ AI Studio</p>
-<nav aria-label="أقسام الاستوديو"><ul><li><a href="#builder">مصمم الأوامر</a></li><li><a href="#prompts">مكتبة الأوامر</a></li><li><a href="#platforms">دليل الأدوات</a></li><li><a href="#charter">الاستخدام المسؤول</a></li></ul></nav></div></section>
+<nav aria-label="أقسام الاستوديو"><ul><li><a href="#subjects">المواد</a></li><li><a href="#builder">مصمم الأوامر</a></li><li><a href="#prompts">مكتبة الأوامر</a></li><li><a href="#platforms">دليل الأدوات</a></li><li><a href="#charter">الاستخدام المسؤول</a></li></ul></nav></div></section>
+<section class="section" id="subjects"><div class="wrap"><div class="head-split"><h2>اختاري مادتك</h2><p>لكل مادة ثلاثة أمثلة جاهزة، وضابط خاص يضاف إلى الأمر تلقائيًا.</p></div>
+<div class="subj" id="subj"></div><div class="ideas" id="ideas" aria-live="polite"></div></div></section>
 <section class="section bare" id="builder"><div class="wrap"><div class="bgrid"><div class="panel bform"><h2>مصمم الأوامر</h2><p>يركّب النص من اختياراتك داخل المتصفح، ولا يتصل بأي نموذج ذكاء اصطناعي.</p>
 <form id="bForm" novalidate>
 <div class="field"><label for="bTask">نوع المهمة</label><select id="bTask"></select><span class="err" id="bTaskErr"></span></div>
-<div class="grid2"><div class="field"><label for="bSubject">المادة</label><input type="text" id="bSubject" aria-describedby="bSubjectErr"><span class="err" id="bSubjectErr"></span></div><div class="field"><label for="bGrade">الصف</label><select id="bGrade"><option>الأول الابتدائي</option><option>الثاني الابتدائي</option><option>الثالث الابتدائي</option><option>الرابع الابتدائي</option><option>الخامس الابتدائي</option><option>السادس الابتدائي</option></select><span class="err" id="bGradeErr"></span></div></div>
+<div class="grid2"><div class="field"><label for="bGrade">الصف</label><select id="bGrade"><option>الأول الابتدائي</option><option>الثاني الابتدائي</option><option>الثالث الابتدائي</option><option>الرابع الابتدائي</option><option>الخامس الابتدائي</option><option>السادس الابتدائي</option></select><span class="err" id="bGradeErr"></span></div><div class="field"><label for="bSubject">المادة</label><select id="bSubject" aria-describedby="bSubjectErr"></select><span class="err" id="bSubjectErr"></span></div></div>
 <div class="field"><label for="bTopic">الموضوع</label><input type="text" id="bTopic" aria-describedby="bTopicErr"><span class="err" id="bTopicErr"></span></div>
 <div class="field"><label for="bOutcome">ناتج التعلم</label><textarea id="bOutcome" aria-describedby="bOutcomeErr"></textarea><span class="err" id="bOutcomeErr"></span></div>
 <div class="grid2"><div class="field"><label for="bLevel">مستوى الطالبات</label><select id="bLevel"><option value="">دون تحديد</option><option>متفاوت داخل الصف</option><option>يحتجن إلى دعم</option><option>متوسط</option><option>متقدم</option></select><span class="err" id="bLevelErr"></span></div><div class="field"><label for="bFormat">نوع المخرج</label><select id="bFormat"><option value="">كما يقترحه الأمر</option><option>جدول</option><option>نقاط مختصرة</option><option>ورقة جاهزة للطباعة</option><option>محتوى شرائح عرض</option></select><span class="err" id="bFormatErr"></span></div></div>
@@ -35,6 +37,7 @@
 <section class="section ai-dir" id="platforms"><div class="wrap"><h2>دليل الأدوات الرقمية والذكية</h2><div class="ai-cols"><div><h3>خدمات Microsoft 365 بالحساب التعليمي</h3><ul id="ai-account"></ul></div><div><h3>أدوات مساندة</h3><ul id="ai-support"></ul></div></div><p class="notice">تختلف الإتاحة بحسب حسابك وسياسة المدرسة. إدراج الأداة هنا لا يعني اعتمادًا وزاريًا لها.</p></div></section>
 <section class="section tint-sec" id="charter"><div class="wrap"><h2>ميثاق الاستخدام المسؤول</h2><ul class="charter"><li><h3>لا بيانات شخصية</h3><p>لا تُدخلي أسماء الطالبات أو صورهن أو أرقامهن أو ظروفهن في أي أداة.</p></li><li><h3>القرار قرارك</h3><p>الدرجة والحكم على الأداء مسؤولية المعلمة. الأداة تساعد في الإعداد فقط.</p></li><li><h3>تحققي من الدقة</h3><p>قد تخطئ الأداة بثقة. راجعي الحقائق والأرقام والمراجع من مصدر أصلي.</p></li><li><h3>طابقي المنهج</h3><p>قارني الناتج بالكتاب المدرسي ونواتج التعلم وعمر الطالبات.</p></li><li><h3>احترمي الحقوق</h3><p>لا تنسخي محتوى محميًا، واذكري المصدر، وراجعي رخصة الصور والنصوص.</p></li><li><h3>التزمي بسياسة المدرسة</h3><p>استخدمي الأدوات والحسابات المسموح بها، واسألي الإدارة عند الشك.</p></li></ul>
 <p>أعدته المنصة استرشادًا بموضوعات <a href="library.html#l11">الدليل الإرشادي للذكاء الاصطناعي التوليدي</a> و<a href="library.html#l12">دليل هندسة الأوامر في التعليم</a> و<a href="library.html#l4">إطار الذكاء الاصطناعي في التعليم الرقمي</a>. والوثائق الرسمية هي المرجع.</p></div></section>
+<div data-guide="studio"></div>
 </main>
 <script>AfaqLayout.foot();</script>
 <script src="data/programs.js"></script>
@@ -42,8 +45,11 @@
 <script src="data/library.js"></script>
 <script src="data/videos.js"></script>
 <script src="data/site.js"></script>
+<script src="data/subjects.js"></script>
+<script src="data/guides.js"></script>
 <script src="data/prompts.js"></script>
 <script src="assets/js/logic.js"></script>
+<script src="assets/js/art.js"></script>
 <script src="assets/js/app.js"></script>
 </body>
 </html>

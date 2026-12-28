@@ -28,28 +28,40 @@
   function goal(i) { press($("lv"), i); var g = G[i]; $("gl").innerHTML = "أن <mark>" + g[1] + "</mark> الطالبة " + g[2] + " " + g[3] + "."; }
   each($("lv").children, function (b, i) { b.addEventListener("click", function () { goal(i); }); }); goal(3);
 
-  /* مسار البرامج */
-  var PG = D.programs, done = PG.filter(function (p) { return p.status === "done"; }).length;
-  $("homeCount").textContent = U.countText(done, "برنامج واحد نُفذ", "برنامجان نُفذا", "برامج نُفذت", "برنامجًا نُفذ") + " عن بعد، و" + (PG.length - done ? U.countText(PG.length - done, "برنامج قادم", "برنامجان قادمان", "برامج قادمة", "برنامجًا قادمًا") : "اكتملت الخطة") + ". اضغطي أي محطة لتعرفي هدفها.";
-  $("rt").style.setProperty("--n", PG.length); $("rt").style.setProperty("--d", Math.max(0, done - .5));
-  $("rt").innerHTML = PG.map(function (p, i) { return '<button type="button" class="' + (p.status === "soon" ? "s" : "") + '" aria-label="' + (i + 1) + "، " + esc(p.title) + '">' + (i + 1) + "</button>"; }).join("");
-  function prog(i) { press($("rt"), i); var p = PG[i]; $("pc").innerHTML = "<h3>" + esc(p.title) + "</h3><span>" + (p.status === "soon" ? "قادم" : "نُفّذ عن بعد") + "</span><p>" + esc(p.goal) + '</p><small>المجال: ' + esc(p.skill) + '</small><a class="go" href="programs.html#' + p.id + '">تفاصيل البرنامج</a>'; }
-  each($("rt").children, function (b, i) { b.addEventListener("click", function () { prog(i); }); }); prog(Math.max(0, done - 1));
+  /* أقسام المنصة */
+  $("doors").innerHTML = [["#tracks", "p4", "مسارات التطوير المهني"], ["#growth", "growth", "النمو المهني"], ["#t6", "tools", "الأدوات المهنية"], ["#t5", "x2", "استوديو الذكاء الاصطناعي"], ["#t7", "videos", "المكتبة المرئية"], ["#t8", "library", "المكتبة المهنية"]].map(function (d) { return '<li><a href="' + d[0] + '">' + AfaqArt.scene(d[1]) + "<span>" + d[2] + "</span></a></li>"; }).join("");
 
-  /* الساعات */
-  var X = D.external, own = []; X.forEach(function (e, i) { for (var k = 0; k < e.hours; k++) own.push(i); });
-  if (own.length !== 50) $("hoursTitle").textContent = U.hoursText(own.length) + " متاحة لك";
-  $("ce").innerHTML = own.map(function () { return "<i></i>"; }).join("");
-  $("xl").innerHTML = X.map(function (e) { return '<li><button type="button"><span>' + esc(e.title) + "</span><b>" + U.hoursText(e.hours) + "</b></button></li>"; }).join("");
-  function hour(i) { press($("xl"), i); each($("ce").children, function (c, k) { c.className = own[k] === i ? "on" : ""; }); }
-  each($("xl").querySelectorAll("button"), function (b, i) { b.addEventListener("click", function () { hour(i); }); b.addEventListener("mouseenter", function () { hour(i); }); }); hour(0);
+  /* مسارات التطوير المهني */
+  var X = D.external, hrs = X.reduce(function (a, x) { return a + x.hours; }, 0);
+  $("hoursTitle").textContent = U.countText(X.length, "برنامج واحد", "برنامجان", "برامج", "برنامجًا") + " من الجهات الوطنية، و" + U.hoursText(hrs) + " تدريبية متاحة لك. كل برنامج مع منصته ورابطه المباشر.";
+  $("homeTracks").innerHTML = U.tracks(X, "h3");
+
+  /* النمو المهني: برامج المدرسة */
+  var PG = D.programs, done = PG.filter(function (p) { return p.status === "done"; }).length;
+  $("homeCount").textContent = U.countText(done, "برنامج واحد نُفذ", "برنامجان نُفذا", "برامج نُفذت", "برنامجًا نُفذ") + " عن بعد، و" + (PG.length - done ? U.countText(PG.length - done, "برنامج قادم", "برنامجان قادمان", "برامج قادمة", "برنامجًا قادمًا") : "اكتملت الخطة") + ". اضغطي أي نافذة لتظهر بياناتها على الشاشة.";
+  function wins(st) { return PG.map(function (p, i) { return p.status !== st ? "" : '<button type="button" data-i="' + i + '" class="' + st + '"><span class="wb" aria-hidden="true"><i></i><i></i><i></i></span>' + AfaqArt.scene(p.id) + "<b>" + esc(p.title) + "</b></button>"; }).join(""); }
+  ["Done", "Soon"].forEach(function (k) { var w = $("w" + k); w.innerHTML = wins(k.toLowerCase()); w.parentNode.hidden = !w.firstChild; });
+  var WB = $("rt").querySelectorAll("button");
+  function prog(i, go) {
+    each(WB, function (b) { b.setAttribute("aria-pressed", +b.dataset.i === i); }); var p = PG[i], t = p.tool && D.toolList.filter(function (t) { return t.id === p.tool; })[0], soon = p.status === "soon"; $("mon").className = "mon " + p.status; $("addr").textContent = "برامج المدرسة / " + p.skill;
+    $("pc").innerHTML = '<div class="m-art">' + AfaqArt.scene(p.id) + '</div><div class="m-txt"><p class="cat">' + (soon ? "برنامج قادم" : "نُفّذ عن بعد") + "</p><h3>" + esc(p.title) + "</h3>" + (p.sub ? "<p><b>" + esc(p.sub) + "</b></p>" : "") + "<p>" + esc(p.brief) + "</p></div><dl><div><dt>هدف البرنامج</dt><dd>" + esc(p.goal) + "</dd></div>" + (p.tool ? "<div><dt>طبّقي بأداة</dt><dd>" + (t ? U.link("tools.html#" + t.id, t.title) : U.link("studio.html", "استوديو الذكاء الاصطناعي")) + "</dd></div>" : "") + (p.resource ? "<div><dt>مورد مساند</dt><dd>" + U.link(p.resource.url, p.resource.title) + "</dd></div>" : "") + "</dl>";
+    if (go) { var r = $("mon").getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * .6) $("mon").scrollIntoView(); }
+  }
+  each(WB, function (b) { b.addEventListener("click", function () { prog(+b.dataset.i, true); }); }); prog(0);
 
   /* الاستوديو: الاسم الظاهر، ثم عنوان الأمر المقابل في data/prompts.js */
   var ASK = [["نشاطًا متمايزًا", "نشاط متمايز"], ["ورقة عمل", "ورقة عمل"], ["أسئلة تفكير عليا", "أسئلة تفكير عليا"], ["بطاقة خروج", "بطاقة خروج"]], GR = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس"];
   $("s1").innerHTML = ASK.map(function (t) { return "<option>" + t[0] + "</option>"; }).join("");
   $("s3").innerHTML = GR.map(function (g, i) { return "<option" + (i === 3 ? " selected" : "") + ">الصف " + g + "</option>"; }).join("");
+  function subs() { U.subjectOptions($("s2"), $("s3").selectedIndex); } subs(); $("s2").value = "العلوم";
+  $("s3").addEventListener("change", subs);
+  function chips() {
+    var on = $("s2").value; $("sj").innerHTML = D.subjectsFor($("s3").selectedIndex).map(function (s) { return '<button type="button" title="' + esc(s.title) + '" aria-label="' + esc(s.title) + '" aria-pressed="' + (s.title === on) + '">' + AfaqArt.subject(s.id) + "</button>"; }).join("");
+    each($("sj").children, function (b) { b.addEventListener("click", function () { $("s2").value = b.title; write(); $("sj").querySelector("[aria-pressed=true]").focus(); }); });
+  }
   function write() {
-    $("out").textContent = "تصرف كخبير تربوي في المرحلة الابتدائية السعودية. أعدّ " + $("s1").value + " في مادة " + $("s2").value + " لطالبات " + $("s3").value + "، بلغة تناسب أعمارهن وخامات متاحة في الصف. لا تخترع مرجعًا أو بيانات، ونبّه إلى كل معلومة تحتاج تحققًا من الكتاب المدرسي.";
+    chips();
+    $("out").textContent = "تصرف كخبير تربوي في المرحلة الابتدائية السعودية. أعدّ " + $("s1").value + " في مادة " + $("s2").value + " لطالبات " + $("s3").value + "، بلغة تناسب أعمارهن وخامات متاحة في الصف. لا تخترع مرجعًا أو بيانات، ونبّه إلى كل معلومة تحتاج تحققًا من الكتاب المدرسي. " + D.subjects.filter(function (s) { return s.title === $("s2").value; })[0].note;
     var t = D.prompts.map(function (p) { return p.title; }).indexOf(ASK[$("s1").selectedIndex][1]);
     $("toStudio").href = "studio.html?t=" + Math.max(0, t) + "&s=" + encodeURIComponent($("s2").value) + "&g=" + $("s3").selectedIndex + "#builder";
   }
