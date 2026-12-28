@@ -9,7 +9,7 @@
   function build(src, title) {
     var old = document.getElementById("a4host"); if (old) old.remove();
     var host = el("div"); host.id = "a4host"; host.setAttribute("aria-hidden", "true"); host.dir = "rtl"; document.body.appendChild(host);
-    var copy = src.cloneNode(true), body, cur, open = [];
+    var copy = src.cloneNode(true), body, cur, open = [], sign = copy.querySelector(".sign"); if (sign) sign.remove();
     copy.querySelectorAll("img,script,style,iframe,video,object").forEach(function (x) { x.remove(); });
     copy.querySelectorAll("table").forEach(function (t) { t.style.minWidth = "0"; });
     copy.querySelectorAll("ol").forEach(function (o) { Array.prototype.forEach.call(o.children, function (li, i) { li.value = i + 1; }); });
@@ -23,7 +23,7 @@
         while (c !== body) { var up = c.parentElement; if (bare(c)) c.remove(); c = up; }
         while ((last = body.lastElementChild) && /^H[1-6]$/.test(last.tagName) && body.children.length > 1) { carry.unshift(last); last.remove(); }
       }
-      var p = el("section", "a4"), im = el("img"); im.src = HEAD; im.alt = ""; p.appendChild(im); body = el("div", "a4-body doc"); p.appendChild(body); host.appendChild(p);
+      var p = el("section", sign ? "a4 signed" : "a4"), im = el("img"); im.src = HEAD; im.alt = ""; p.appendChild(im); body = el("div", "a4-body doc"); p.appendChild(body); host.appendChild(p);
       carry.forEach(function (x) { body.appendChild(x); }); cur = body;
       open.forEach(function (w) { var n = shell(w); cur.appendChild(n); cur = n; });
     }
@@ -58,6 +58,8 @@
     body.innerHTML = copy.innerHTML; for (var s = 15; over() && s > 12; ) { s -= .5; body.style.fontSize = s + "pt"; }
     if (over()) { host.innerHTML = ""; body = null; cur = null; page(); Array.prototype.forEach.call(copy.childNodes, place); }
     var P = host.querySelectorAll(".a4"); if (P.length > 1) P.forEach(function (p, i) { var n = el("p", "a4-no"); n.textContent = "صفحة " + (i + 1) + " من " + P.length; p.appendChild(n); });
+    /* الاسمان في موضع ثابت أسفل الصفحة الأخيرة */
+    if (sign) { sign.classList.add("doc", "a4-sign"); P[P.length - 1].appendChild(sign); }
     host.dataset.title = title; return host;
   }
   function ready(host) {
@@ -87,7 +89,7 @@
     }
     function svg(e) { e.querySelectorAll("rect,line,text").forEach(function (c) { var r = c.getBoundingClientRect(), cs = getComputedStyle(c); if (c.tagName === "text") { x.font = cs.fontWeight + " " + parseFloat(cs.fontSize) * e.getBoundingClientRect().width / e.viewBox.baseVal.width + "px " + cs.fontFamily; x.fillStyle = cs.fill; x.direction = cs.direction; x.textAlign = "center"; x.textBaseline = "alphabetic"; x.fillText(c.textContent, r.left - o.left + r.width / 2, base(r)); } else { x.fillStyle = c.tagName === "line" ? cs.stroke : cs.fill; x.fillRect(r.left - o.left, r.top - o.top, r.width, Math.max(r.height, 1)); } }); }
     function side(w, st, col, a, b, c, d) { if (!w || st === "none") return; x.strokeStyle = col; x.lineWidth = w; x.setLineDash(st === "dashed" ? [w * 3, w * 3] : []); x.beginPath(); x.moveTo(a, b); x.lineTo(c, d); x.stroke(); x.setLineDash([]); }
-    (function walk(e) {
+    function walk(e) {
       if (e.tagName.toLowerCase() === "svg") return svg(e);
       var cs = getComputedStyle(e), r = e.getBoundingClientRect(), rad = parseFloat(cs.borderTopLeftRadius) || 0, W = ["Top", "Right", "Bottom", "Left"].map(function (s) { return cs["border" + s + "Style"] === "none" ? 0 : parseFloat(cs["border" + s + "Width"]); });
       if (!/^rgba\(.*, 0\)$|^transparent$/.test(cs.backgroundColor)) { x.fillStyle = cs.backgroundColor; if (cs.boxShadow !== "none") { x.shadowColor = "rgba(0,0,0,.32)"; x.shadowBlur = 5 * Z; x.shadowOffsetY = 2.2 * Z; } box(r, rad); x.fill(); x.shadowColor = "transparent"; }
@@ -96,7 +98,8 @@
       else { side(W[0], cs.borderTopStyle, cs.borderTopColor, a, b, c, b); side(W[1], cs.borderRightStyle, cs.borderRightColor, c, b, c, d); side(W[2], cs.borderBottomStyle, cs.borderBottomColor, a, d, c, d); side(W[3], cs.borderLeftStyle, cs.borderLeftColor, a, b, a, d); }
       if (e.tagName === "LI") { var g = document.createRange(); g.selectNodeContents(e); var f = g.getClientRects()[0]; if (f) { font(cs); x.fillText(e.parentElement.tagName === "OL" ? e.value + "." : "•", c + parseFloat(cs.fontSize) * .35, base(f)); } }
       Array.prototype.forEach.call(e.childNodes, function (n) { if (n.nodeType === 1) walk(n); else if (n.nodeType === 3 && n.textContent.trim()) text(n, cs); });
-    })(page.querySelector(".a4-body"));
+    }
+    page.querySelectorAll(".a4-body,.a4-sign").forEach(walk);
     var no = page.querySelector(".a4-no"); if (no) text(no.firstChild, getComputedStyle(no));
     return cv;
   }

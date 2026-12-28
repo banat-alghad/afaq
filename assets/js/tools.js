@@ -35,6 +35,10 @@
     var top = a && b ? "<tr><th>المادة</th><td>" + esc(a) + "</td><th>الصف</th><td>" + esc(b) + "</td></tr>" : a ? one("المادة", esc(a)) : b ? one("الصف", esc(b)) : "";
     return '<table class="info"><tbody>' + top + (rows || []).map(function (x) { return one(x[0], esc(x[1])); }).join("") + "</tbody></table>";
   }
+  /* الاسمان أسفل كل مخرج: المعلمة يمينًا والمديرة يسارًا. يبقيان عند الانتقال بين الأدوات، ويزولان بإغلاق الصفحة */
+  var NAMES = { teacher: "", principal: "" }, WHO = [["teacher", "المعلمة"], ["principal", "مديرة المدرسة"]];
+  function signForm() { return '<fieldset class="signers"><legend>الاسمان أسفل الصفحة</legend>' + pair({ id: "teacher", label: "اسم المعلمة", optional: true }, { id: "principal", label: "اسم مديرة المدرسة", optional: true }) + "</fieldset>"; }
+  function sign() { return '<div class="sign">' + WHO.map(function (w) { return '<div class="sign-by"><p>' + w[1] + '</p><p class="sign-nm" data-nm="' + w[0] + '">' + esc(NAMES[w[0]]) + "</p></div>"; }).join("") + "</div>"; }
   var BLANK = '<div class="fill"></div>', SUBJ = { id: "subject", label: "المادة", list: "subjects" }, GR = { id: "grade", label: "الصف", options: GRADES };
 
   /* محرر الصفوف المشترك */
@@ -215,23 +219,23 @@
     var info = D.toolList.filter(function (t) { return t.id === id; })[0], t = T[id];
     document.body.classList.toggle("tool-open", !!info); $("[data-guide=tools]").hidden = !!info; if (!info) { menu(); document.title = "آفاق مهنية | الأدوات المهنية"; return; }
     document.title = "آفاق مهنية | " + info.title;
-    root.innerHTML = '<nav class="tool-nav" aria-label="الأدوات">' + D.toolList.map(function (x) { return '<a class="chip-link" href="#' + x.id + '"' + (x.id === id ? ' aria-current="page"' : "") + ">" + esc(x.title) + "</a>"; }).join("") + '</nav><div class="tool-title">' + '<div class="tool-art">' + U.mini(id) + '</div><div><h2 id="toolH" tabindex="-1">' + esc(info.title) + "</h2><p>" + esc(info.brief) + "</p>" + U.toGuide + '</div></div><div class="workbench' + (t.wide ? " wide" : "") + '"><form id="tForm" novalidate autocomplete="off">' + SUBJECTS + t.form() + '<div class="btn-row"><button class="btn" type="submit">إنشاء المخرج</button><button class="btn quiet" type="button" id="tSample">تجربة بمثال</button><button class="btn quiet" type="button" id="tReset">إعادة ضبط</button></div></form><div class="result"><div class="result-bar"><h3>المخرج</h3><span id="tExtra"></span><button class="btn sm" type="button" id="tPdf" disabled>تنزيل PDF</button><button class="btn quiet sm" type="button" id="tPrint" disabled>طباعة</button><button class="btn quiet sm" type="button" id="tCopy" disabled>نسخ</button></div><div id="tMsg" role="status"></div><div class="sheet" id="sheet"><div class="print-head"><b><img src="assets/img/school-logo.webp" alt="مدارس بنات الغد الأهلية"> آفاق مهنية</b><span>' + esc(info.title) + '</span></div><div id="tOut" class="doc">' + EMPTY + "</div></div></div></div>" + U.guide(id);
-    if (t.init) t.init();
+    root.innerHTML = '<nav class="tool-nav" aria-label="الأدوات">' + D.toolList.map(function (x) { return '<a class="chip-link" href="#' + x.id + '"' + (x.id === id ? ' aria-current="page"' : "") + ">" + esc(x.title) + "</a>"; }).join("") + '</nav><div class="tool-title">' + '<div class="tool-art">' + U.mini(id) + '</div><div><h2 id="toolH" tabindex="-1">' + esc(info.title) + "</h2><p>" + esc(info.brief) + "</p>" + U.toGuide + '</div></div><div class="workbench' + (t.wide ? " wide" : "") + '"><form id="tForm" novalidate autocomplete="off">' + SUBJECTS + t.form() + signForm() + '<div class="btn-row"><button class="btn" type="submit">إنشاء المخرج</button><button class="btn quiet" type="button" id="tSample">تجربة بمثال</button><button class="btn quiet" type="button" id="tReset">إعادة ضبط</button></div></form><div class="result"><div class="result-bar"><h3>المخرج</h3><span id="tExtra"></span><button class="btn sm" type="button" id="tPdf" disabled>تنزيل PDF</button><button class="btn quiet sm" type="button" id="tPrint" disabled>طباعة</button><button class="btn quiet sm" type="button" id="tCopy" disabled>نسخ</button></div><div id="tMsg" role="status"></div><div class="sheet" id="sheet"><div class="print-head"><b><img src="assets/img/school-logo.webp" alt="مدارس بنات الغد الأهلية"> آفاق مهنية</b><span>' + esc(info.title) + '</span></div><div id="tOut" class="doc">' + EMPTY + "</div></div></div></div>" + U.guide(id);
+    if (t.init) t.init(); put(NAMES);
     var tn = $(".tool-nav", root), cur = $("[aria-current]", tn).getBoundingClientRect(), box = tn.getBoundingClientRect(); tn.scrollLeft += cur.left + cur.width / 2 - box.left - box.width / 2;
     var out = $("#tOut"), isSample = false;
     function empty() { out.innerHTML = EMPTY; ["contenteditable", "role", "aria-label", "aria-multiline"].forEach(function (a) { out.removeAttribute(a); }); $("#tMsg").innerHTML = $("#tExtra").innerHTML = ""; $("#tPdf").disabled = $("#tCopy").disabled = $("#tPrint").disabled = true; }
     function run() {
       var r = t.run(); if (!r) return; clearErr();
-      out.innerHTML = (isSample ? '<p class="sample">مثال افتراضي</p>' : "") + r.html;
+      out.innerHTML = (isSample ? '<p class="sample">مثال افتراضي</p>' : "") + r.html + sign();
       out.contentEditable = "true"; out.setAttribute("role", "textbox"); out.setAttribute("aria-multiline", "true"); out.setAttribute("aria-label", "المخرج، قابل للتعديل");
       $("#tMsg").innerHTML = (r.warn || []).map(function (w) { return '<p class="warn">' + esc(w) + "</p>"; }).join("") || '<p class="warn ok">' + esc(r.good) + " يمكنك تعديل النص مباشرة.</p>";
       $("#tExtra").innerHTML = r.extra || ""; if (t.bind) t.bind(); $("#tPdf").disabled = $("#tCopy").disabled = $("#tPrint").disabled = false;
       if (innerWidth < 980 || t.wide) $(".result", root).scrollIntoView({ block: "start" });
     }
     $("#tForm").addEventListener("submit", function (e) { e.preventDefault(); run(); });
-    $("#tForm").addEventListener("input", function () { isSample = false; });
+    $("#tForm").addEventListener("input", function (e) { var k = e.target.name; if (!(k in NAMES)) { isSample = false; return; } NAMES[k] = val(k); var n = $('[data-nm="' + k + '"]', out); if (n) n.textContent = NAMES[k]; });
     $("#tSample").addEventListener("click", function () { t.sample(); isSample = true; run(); });
-    $("#tReset").addEventListener("click", function () { $("#tForm").reset(); if (t.reset) t.reset(); if (t.after) t.after(); clearErr(); empty(); isSample = false; var f = $("input,select,textarea", $("#tForm")); if (f) f.focus(); U.toast("أُعيد ضبط الأداة"); });
+    $("#tReset").addEventListener("click", function () { $("#tForm").reset(); NAMES.teacher = NAMES.principal = ""; if (t.reset) t.reset(); if (t.after) t.after(); clearErr(); empty(); isSample = false; var f = $("input,select,textarea", $("#tForm")); if (f) f.focus(); U.toast("أُعيد ضبط الأداة"); });
     $("#tCopy").addEventListener("click", function () { U.copy(out.innerText.trim()); });
     function doc(kind, msg) { var h = $("h4", out), b = $("#tPdf"); b.disabled = true; window.AfaqSheet[kind](out, (h && h.textContent.trim().slice(0, 70)) || info.title).then(function () { if (msg) U.toast(msg); }, function () { U.toast("تعذّر تجهيز الصفحة. أعيدي المحاولة."); }).then(function () { b.disabled = false; }); }
     $("#tPdf").addEventListener("click", function () { U.toast("يُجهّز الملف"); doc("download", "نُزّل ملف PDF"); });
